@@ -24,6 +24,13 @@ class Logger(unittest.TestCase):
         self.assertEqual(pts[1][-1],1)
     def test_bad_fit(self):
         with self.assertRaises(ValueError):fit([1]*4,[2]*4)
+    def test_corrupt_calibration(self):
+        for row in ([0,1], [0,math.nan,0,1], [0,0,0,-2], [True,0,1,0],
+                    [0,math.inf,0,1], [40951,0,0,1]):
+            with self.assertRaises(ValueError):fit(row,[20000,900,30000,4500])
+    def test_reset(self):
+        with self.assertRaises(ValueError):
+            list(measure([(0,9,110,50,60),(0,0,10,40,30)]))
     def test_offset(self):
         c=fit([100,0,1000,100],[10100,500,21000,4100])
         self.assertEqual(next(measure([(0,0,0,5100,11000)],c))[4:6],(250,2100))

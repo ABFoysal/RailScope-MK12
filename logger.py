@@ -34,6 +34,11 @@ class Stream:
 
 def fit(low,high):
     # Input tuples contain summed ADC counts and independent reference readings.
+    for row in (low,high):
+        if (not isinstance(row,(list,tuple)) or len(row)!=4 or
+            any(type(x) not in (int,float) or not math.isfinite(x) for x in row) or
+            any(not 0<=x<=maximum for x,maximum in zip(row,(40950,1000,40950,5000)))):
+            raise ValueError('Expected ADC sums and reference readings within instrument limits')
     result={}
     for key,j in [('i',0),('v',2)]:
         dx=high[j]-low[j]
@@ -77,6 +82,19 @@ def main():
     ap.add_argument('--cal',type=Path)
     ap.add_argument('--out',type=Path)
     args=ap.parse_args()
+    base=args.out or Path('demo' if args.demo else 'recordings/capture')
+    base.parent.mkdir(exist_ok=True,parents=True)
+    if not args.demo and any(base.with_suffix(s).exists() for s in ['.bin','.csv','.png']):
+        ap.error('Choose an unused --out path')
+    cal=DEFAULT
+    if args.cal:
+        try:
+            points=json.loads(args.cal.read_text())
+            if not isinstance(points,list) or len(points)!=2:
+                raise ValueError('Expected exactly two calibration rows')
+            cal=fit(*points)
+        except (OSError,ValueError,OverflowError) as exc:
+            ap.error(str(exc))
     if args.demo:
         data=b''.join(synthetic())
     elif args.port:
@@ -87,15 +105,11 @@ def main():
             data=bytearray()
             while time.monotonic()<stop:data.extend(port.read(128))
     else:data=args.replay.read_bytes()
+    # Preserve a live acquisition even if decoding fails after a board reset.
+    base.with_suffix('.bin').write_bytes(data)
     decoder=Stream()
-    cal=fit(*json.loads(args.cal.read_text())) if args.cal else DEFAULT
     rows=list(measure(decoder.feed(data),cal))
     if not rows:raise SystemExit('No valid R1 frames')
-    base=args.out or Path('demo' if args.demo else 'recordings/capture')
-    base.parent.mkdir(exist_ok=True,parents=True)
-    if not args.demo and any(base.with_suffix(s).exists() for s in ['.bin','.csv','.png']):
-        ap.error('Choose an unused --out path')
-    base.with_suffix('.bin').write_bytes(data)
     with base.with_suffix('.csv').open('w',newline='') as f:
         w=csv.writer(f)
         w.writerow('seconds seq sum_i sum_v mA mV mW mWh flags gap'.split())

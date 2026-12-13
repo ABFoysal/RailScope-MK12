@@ -62,3 +62,11 @@ Two copper layers, 1.6 mm FR-4, proposed 1 oz copper, top assembly, 2.54 mm vert
 The KiCad files are editable directly. To regenerate the original design in a disposable copy, run board.py inside hardware with KiCad's bundled Python and Windows footprint library. This overwrites board, schematic and BOM. Repeat ERC, DRC with schematic parity and manufacturing exports after changes.
 
 Reference for the peripheral registers and DMA assignments is ST [RM0008](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf).
+
+### Capture integrity
+
+The logger checks output collisions and calibration inputs before opening the port. Each row must contain four finite numbers with sums from 0 to 40950 and references within 0–1000 mA and 0–5000 mV. Each channel needs at least 1000 summed counts of span. A completed acquisition is written to the binary file before decoding. If a clock reset prevents integration, retain that file and inspect the sessions separately.
+
+## Source checks
+
+Install Python 3.12 or later and a host GCC toolchain or Zig 0.14.1. Install dependencies with `python -m pip install -r requirements.txt`. Run `python verify.py` in this directory. The [GitHub workflow](.github/workflows/checks.yml) runs the same host checks. Hardware verification is separate.
