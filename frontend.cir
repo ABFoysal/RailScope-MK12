@@ -1,0 +1,16 @@
+RailScope-MK12 ideal linear front end, 5 V source, two load levels
+Vinput src 0 5
+Rshunt src load 0.1
+Itest load 0 PULSE(0.1 0.8 5m 1u 1u 8m 20m)
+Eamp amp 0 src load 20
+Rfilter amp ai 1k
+Cfilter ai 0 100n
+Rtop load av 10k
+Rbottom av 0 10k
+Cbus av 0 22n
+.tran 0 20m 0 1u
+.meas tran light AVG V(ai) FROM 3m TO 4m
+.meas tran heavy AVG V(ai) FROM 10m TO 12m
+.meas tran bus AVG V(av) FROM 10m TO 12m
+.meas tran rise TRIG V(ai) VAL=0.341 RISE=1 TARG V(ai) VAL=1.461 RISE=1
+.end

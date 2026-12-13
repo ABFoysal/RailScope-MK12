@@ -1,0 +1,14 @@
+CRC-16/CCITT-FALSE check vector passed
+test_bad_fit (test_logger.Logger.test_bad_fit) ... ok
+test_crc_and_sync (test_logger.Logger.test_crc_and_sync) ... ok
+test_fragmentation (test_logger.Logger.test_fragmentation) ... ok
+test_gap_and_clip (test_logger.Logger.test_gap_and_clip) ... ok
+test_integration (test_logger.Logger.test_integration) ... ok
+test_offset (test_logger.Logger.test_offset) ... ok
+test_rollover (test_logger.Logger.test_rollover) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+PASS C to Python R1 sums, fault bit and rollover

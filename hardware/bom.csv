@@ -1,0 +1,12 @@
+Ref,Value,Footprint,Nets in pin order
+J1,Header,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,SOURCE GND
+J2,Header,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,LOAD GND
+J3,Header,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,ADC_I GND VDD ADC_V
+U1,INA180A1IDBVR,Package_TO_SOT_SMD:SOT-23-5,AMP GND SOURCE LOAD VDD
+R1,100m 1% 1W,Resistor_SMD:R_2512_6332Metric,SOURCE LOAD
+R2,1k,Resistor_SMD:R_0603_1608Metric,ADC_I AMP
+C1,100n,Capacitor_SMD:C_0603_1608Metric,VDD GND
+C2,100n,Capacitor_SMD:C_0603_1608Metric,GND ADC_I
+R3,10k,Resistor_SMD:R_0603_1608Metric,ADC_V LOAD
+R4,10k,Resistor_SMD:R_0603_1608Metric,ADC_V GND
+C3,22n,Capacitor_SMD:C_0603_1608Metric,ADC_V GND
