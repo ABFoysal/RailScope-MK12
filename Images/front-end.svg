@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 326" width="1100" height="326" font-family="Segoe UI,Arial,sans-serif"><rect width="1100" height="326" fill="#f4f8fa"/>
+<text x="38" y="40" font-size="24" fill="#0b6665" text-anchor="start">RailScope   /   High-side sensing</text>
+<path d="M72 110H480 M140 110V193H212 M375 267H140V231H212 M338 211H408V159H537V211H567 M537 211V242 M537 250V288" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<rect x="218" y="100" width="90" height="20" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="263" y="88" font-size="20" fill="#14354b" text-anchor="middle">R1   100 mΩ</text>
+<text x="76" y="90" font-size="20" fill="#14354b" text-anchor="middle">Source</text>
+<text x="465" y="90" font-size="20" fill="#14354b" text-anchor="middle">Load</text>
+<circle cx="140" cy="110" r="5" fill="#126965"/>
+<circle cx="375" cy="110" r="5" fill="#126965"/>
+<rect x="212" y="167" width="126" height="84" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="226" y="200" font-size="20" fill="#14354b" text-anchor="middle">+</text>
+<text x="226" y="238" font-size="20" fill="#14354b" text-anchor="middle">−</text>
+<text x="282" y="203" font-size="16" fill="#14354b" text-anchor="middle">INA180A1</text>
+<text x="282" y="231" font-size="20" fill="#14354b" text-anchor="middle">×20</text>
+<path d="M375 110V199 q16 12 0 24 V267" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="569" y="193" font-size="20" fill="#14354b" text-anchor="middle">PA4</text>
+<path d="M520 242h34m-34 8h34" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="446" y="252" font-size="19" fill="#14354b" text-anchor="start">100 nF</text>
+<circle cx="537" cy="211" r="5" fill="#126965"/>
+<path d="M522 288h30m-24 6h18m-13 6h8" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M623 110H1012 M782 110V272 M949 110V183 M949 191V272" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="608" y="89" font-size="20" fill="#14354b" text-anchor="middle">Load</text>
+<rect x="647" y="100" width="90" height="20" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="692" y="88" font-size="20" fill="#14354b" text-anchor="middle">10 kΩ</text>
+<rect x="772" y="160" width="20" height="56" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="804" y="194" font-size="19" fill="#14354b" text-anchor="start">10 kΩ</text>
+<path d="M932 183h34m-34 8h34" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="974" y="193" font-size="19" fill="#14354b" text-anchor="start">22 nF</text>
+<circle cx="782" cy="110" r="5" fill="#126965"/>
+<circle cx="949" cy="110" r="5" fill="#126965"/>
+<path d="M767 272h30m-24 6h18m-13 6h8" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M934 272h30m-24 6h18m-13 6h8" stroke="#126965" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="1005" y="88" font-size="20" fill="#14354b" text-anchor="middle">PA5</text>
+<rect x="441" y="149" width="62" height="20" rx="4" fill="white" stroke="#126965" stroke-width="2"/>
+<text x="472" y="141" font-size="17" fill="#14354b" text-anchor="middle">1 kΩ</text>
+</svg>
