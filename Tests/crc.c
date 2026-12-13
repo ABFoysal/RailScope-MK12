@@ -1,5 +1,5 @@
 #include "transmit.h"
-#include "../firmware/frame.h"
+#include "../Firmware/frame.h"
 #include <assert.h>
 #include <stdio.h>
 int main(void){

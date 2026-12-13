@@ -1,5 +1,5 @@
 import unittest
-from logger import *
+from Tools.logger import *
 class Logger(unittest.TestCase):
     def test_fragmentation(self):
         stream=Stream()

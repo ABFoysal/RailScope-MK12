@@ -1,5 +1,5 @@
 #include "transmit.h"
-#include "../firmware/packet.h"
+#include "../Firmware/packet.h"
 int main(void){
     Packet p={{'R','1'},0,255,0xfffffffau,0,0};
     for(int j=0;j<10;j++)accumulate(&p,1200,3000);

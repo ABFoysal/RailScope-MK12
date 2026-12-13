@@ -82,7 +82,7 @@ def main():
     ap.add_argument('--cal',type=Path)
     ap.add_argument('--out',type=Path)
     args=ap.parse_args()
-    base=args.out or Path('demo' if args.demo else 'recordings/capture')
+    base=args.out or Path('Results/demo' if args.demo else 'recordings/capture')
     base.parent.mkdir(exist_ok=True,parents=True)
     if not args.demo and any(base.with_suffix(s).exists() for s in ['.bin','.csv','.png']):
         ap.error('Choose an unused --out path')
